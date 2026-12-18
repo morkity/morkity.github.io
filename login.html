@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client Login · Morkity</title>
+  <meta name="description" content="Morkity is a full-service marketing agency and virtual assistant team for businesses of every kind.">
+  <link rel="stylesheet" href="static/site.css">
+  <link rel="stylesheet" href="static/ds.css">
+  <link rel="stylesheet" href="static/public.css">
+</head>
+<body class="public">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="offline-banner" role="alert" hidden>You are offline. Changes will not be saved until the connection is back.</div>
+  
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Morkity home">Mork<span>ity</span></a>
+    <div class="head-actions">
+      <a class="head-login" href="login.html">Client Login</a>
+      <button class="btn light small menu-toggle" type="button" data-toggle="site-nav" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html" >Home</a>
+      <a href="marketing.html" >Marketing</a>
+      <a href="virtual-assistant.html" >Virtual Assistants</a>
+      <a href="sprint.html" >30-Day Sprint</a>
+      <a href="about.html" >About</a>
+      <a class="nav-login on" href="login.html">Client Login</a>
+      <a class="nav-cta" href="contact.html">Request a Discovery Call</a>
+    </nav>
+  </div>
+</header>
+<main id="main"><section class="section"><div class="wrap" style="max-width:640px">
+  <h1>Client Login</h1>
+  <p>The online client portal is opening soon. Once it is live, clients will sign in here to see projects,
+  deliverables, requests and invoices.</p>
+  <p><a class="btn" href="index.html">Back to home</a></p>
+</div></section></main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div><a class="logo" style="color:#fff" href="index.html">Mork<span>ity</span></a>
+      <p style="margin-top:10px">Marketing and virtual assistant support for growing businesses in the US and Europe.</p>
+      <p><a class="btn on-dark" href="contact.html">Request a Discovery Call</a></p></div>
+    <div><h3>Services</h3><ul><li><a href="marketing.html">Marketing</a></li><li><a href="virtual-assistant.html">Virtual Assistant Services</a></li><li><a href="sprint.html">30-Day Sprint</a></li></ul></div>
+    <div><h3>Morkity</h3><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="login.html">Client Login</a></li><li><a href="privacy.html">Privacy (draft)</a></li><li><a href="terms.html">Terms (draft)</a></li></ul></div>
+  </div>
+  <div class="wrap" style="margin-top:22px;font-size:.82rem">© 2026 Morkity. Photos from <a href="https://unsplash.com" rel="noopener">Unsplash</a> (Unsplash License).</div>
+</footer>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions"><button value="cancel" class="btn light">Cancel</button><button value="ok" class="btn" id="confirm-ok">Confirm</button></div>
+    </form>
+  </dialog>
+  <script src="static/app.js"></script>
+</body>
+</html>
