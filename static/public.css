@@ -153,10 +153,25 @@ body.public { background: var(--warm); color: var(--ink); }
 .auth-main .auth { margin: 0; width: 100%; max-width: 420px; }
 @media (max-width: 860px) { .auth-wrap { grid-template-columns: 1fr; } .auth-side { display: none; } }
 
-/* footer */
-.public .site-foot { background: var(--navy); color: #b9c5d8; border-top: 0; margin-top: 0; padding: 44px 0; }
-.public .site-foot a { color: #dfe6f1; }
-.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px; }
-.foot-grid h3 { color: #fff; font-size: .95rem; margin: 0 0 10px; }
-.foot-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-@media (max-width: 720px) { .foot-grid { grid-template-columns: 1fr; } }
+/* footer (".site-foot .wrap" in site.css is a flex row, so the layouts below need the extra .site-foot to win) */
+.public .site-foot { background: var(--navy); color: #b9c5d8; border-top: 0; margin-top: 0; padding: 48px 0 20px; }
+.public .site-foot a { color: #dfe6f1; margin-right: 0; text-decoration: none; }
+.public .site-foot a:hover { color: var(--teal-bright); text-decoration: underline; }
+.public .site-foot p { margin: 0; }
+.public .site-foot h2 { color: #fff; font-size: .95rem; letter-spacing: 0; margin: 0 0 10px; }
+.public .site-foot ul { list-style: none; padding: 0; margin: 0; }
+.public .site-foot li { margin: 0; }
+.public .site-foot li a { display: inline-block; padding: 5px 0; overflow-wrap: anywhere; }
+.site-foot .foot-grid { display: grid; grid-template-columns: 1.4fr 1.3fr 1fr; gap: 32px 48px; }
+.foot-about p { max-width: 360px; }
+.public .site-foot .foot-logo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px; color: #fbf8f3;
+  font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+.public .site-foot .foot-logo:hover { color: #fbf8f3; text-decoration: none; }
+.foot-logo b { color: #14b8a6; font-weight: inherit; }
+.foot-links { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.site-foot .foot-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 32px; font-size: .78rem; }
+.foot-legal p { font-size: inherit; }
+
+.foot-legal p + p a + a { margin-left: 14px; }
+@media (max-width: 820px) { .site-foot .foot-grid { grid-template-columns: 1fr; gap: 28px; }
+  .public .site-foot li a { padding: 9px 0; } }
