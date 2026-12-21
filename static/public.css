@@ -201,3 +201,27 @@ body.public { background: var(--warm); color: var(--ink); }
 .price-fine { font-size: .88rem; color: var(--ink-2); margin: 0 0 16px; }
 .muted-s { color: var(--muted); font-size: .85em; margin-left: 4px; }
 @media (max-width: 920px) { .price-hero { padding: 28px 0 24px; } }
+
+/* client intake form */
+.intake-wrap { max-width: 860px; }
+.intake-form { margin-top: 24px; }
+.intake-form fieldset { border: 0; padding: 0; margin: 0 0 28px; }
+.intake-form legend { font-size: 1.2rem; font-weight: 700; color: var(--navy); padding: 0; margin-bottom: 4px; }
+.intake-form .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.intake-form input, .intake-form select, .intake-form textarea { width: 100%; }
+.intake-form input[type=checkbox], .intake-form input[type=radio] { width: 18px; }
+.intake-form [aria-invalid=true] { border-color: var(--bad, #b42318); }
+.choice-group.two { grid-template-columns: 1fr 1fr; }
+.field-error { color: var(--bad, #b42318); font-size: .88rem; margin: 6px 0 0; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.sim-panel { margin-top: 24px; }
+.sim-panel pre { background: var(--warm-2); border-radius: 10px; padding: 14px; overflow: auto; max-height: 360px; font-size: .8rem; }
+@media (max-width: 640px) { .intake-form .grid2, .choice-group.two { grid-template-columns: 1fr; } }
+.steps-bar { display: flex; gap: 8px; list-style: none; padding: 0; margin: 20px 0 0; counter-reset: s; flex-wrap: wrap; }
+.steps-bar li { counter-increment: s; padding: 8px 14px; border-radius: 999px; background: var(--warm-2); color: var(--muted); font-weight: 600; font-size: .9rem; }
+.steps-bar li::before { content: counter(s) ". "; }
+.steps-bar li.on { background: var(--teal); color: #fff; }
+.steps-bar li.done { background: #eef7f5; color: var(--teal-2); }
+.steps-bar li.done::before { content: "✓ "; }
+.qual-list { list-style: none; padding: 0; } .qual-list li { margin: 4px 0; }
