@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client Intake · Morkity</title>
+  <meta name="description" content="Tell Morkity about your business so we can prepare for your discovery call.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="static/site.css?v=cf851dcae8">
+  <link rel="stylesheet" href="static/ds.css?v=0c74861488">
+  <link rel="stylesheet" href="static/public.css?v=6803c41f94">
+</head>
+<body class="public">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="offline-banner" role="alert" hidden>You are offline. Changes will not be saved until the connection is back.</div>
+  
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Morkity home">Mork<span>ity</span></a>
+    <div class="head-actions">
+      <a class="head-login" href="login.html">Client Login</a>
+      <button class="btn light small menu-toggle" type="button" data-toggle="site-nav" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html" >Home</a>
+      <a href="marketing.html" >Marketing</a>
+      <a href="virtual-assistant.html" >Virtual Assistants</a>
+      <a href="sprint.html" >30-Day Sprint</a>
+      <a href="about.html" >About</a>
+      <a class="nav-login" href="login.html">Client Login</a>
+      <a class="nav-cta" href="contact.html">Request a Discovery Call</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="band" style="padding-top:44px">
+  <div class="wrap intake-wrap">
+    <div class="alert warn" id="sim-banner"><div><strong>Simulation mode.</strong> This form does not send anything. Submitting creates a test lead record in this browser only, so the team can check the workflow. Nobody is contacted.</div></div>
+
+    <div class="eyebrow">Client intake</div>
+    <h1>Tell us about your business</h1>
+    <p class="lead">A few questions so we can prepare for a short discovery call. It takes about 3 minutes. Fields marked * are required.</p>
+
+    <form class="form-card intake-form" id="intake-form" novalidate>
+      <input type="hidden" name="campaign_id" id="campaign_id">
+      <input type="hidden" name="timezone" data-fill-timezone>
+      <div class="hp" aria-hidden="true"><label for="company_url">Leave this empty</label><input type="text" id="company_url" name="company_url" tabindex="-1" autocomplete="off"></div>
+
+      <fieldset>
+        <legend>1. About you</legend>
+        <div class="grid2">
+          <div><label for="full_name">Full name *</label><input type="text" id="full_name" name="full_name" required autocomplete="name"></div>
+          <div><label for="email">Email *</label><input type="email" id="email" name="email" required autocomplete="email"></div>
+          <div><label for="phone">Phone (optional)</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+          <div><label for="role">Your role *</label>
+            <select id="role" name="role" required>
+              <option value="">Choose one</option>
+              <option value="owner">Owner or founder</option>
+              <option value="manager">Manager or director</option>
+              <option value="staff">Team member</option>
+              <option value="other">Other</option>
+            </select></div>
+        </div>
+        <label>How should we reply? *</label>
+        <div class="choice-group" role="radiogroup">
+          <label><input type="radio" name="contact_pref" value="email" required checked> Email</label>
+          <label><input type="radio" name="contact_pref" value="phone"> Phone call</label>
+          <label><input type="radio" name="contact_pref" value="either"> Either</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Your business</legend>
+        <div class="grid2">
+          <div><label for="business_name">Business name *</label><input type="text" id="business_name" name="business_name" required autocomplete="organization"></div>
+          <div><label for="website">Website or main social page</label><input type="text" id="website" name="website" placeholder="example.com or @yourbusiness" autocomplete="url"></div>
+          <div><label for="industry">Industry *</label>
+            <select id="industry" name="industry" required>
+              <option value="">Choose one</option>
+              <option>Home services or trades</option>
+              <option>Health, wellness or beauty</option>
+              <option>Professional services</option>
+              <option>Real estate</option>
+              <option>Restaurant, food or hospitality</option>
+              <option>Retail or e-commerce</option>
+              <option>Education or coaching</option>
+              <option>Technology or software</option>
+              <option>Nonprofit</option>
+              <option>Other</option>
+            </select></div>
+          <div><label for="team_size">Team size *</label>
+            <select id="team_size" name="team_size" required>
+              <option value="">Choose one</option>
+              <option>Just me</option><option>2 to 10</option><option>11 to 50</option><option>51 to 200</option><option>More than 200</option>
+            </select></div>
+          <div><label for="country">Where is your business based? *</label>
+            <select id="country" name="country" required>
+              <option value="">Choose one</option>
+              <option value="US">United States</option>
+              <option value="CA">Canada</option>
+              <option value="UK">United Kingdom</option>
+              <option value="EU">European Union country</option>
+              <option value="EUROPE_OTHER">Other European country</option>
+              <option value="OTHER">Somewhere else</option>
+            </select></div>
+          <div><label for="region">State, province or city</label><input type="text" id="region" name="region" autocomplete="address-level1"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. What you need</legend>
+        <label>Which services interest you? * <span class="form-note">(choose any)</span></label>
+        <div class="choice-group two">
+          <label><input type="checkbox" name="services" value="sprint"> 30-Day Content &amp; Lead Generation Sprint</label>
+          <label><input type="checkbox" name="services" value="ongoing_marketing"> Ongoing monthly marketing</label>
+          <label><input type="checkbox" name="services" value="virtual_assistant"> Virtual assistant support</label>
+          <label><input type="checkbox" name="services" value="not_sure"> Not sure yet</label>
+        </div>
+        <p class="field-error" id="services-error" hidden>Choose at least one option.</p>
+
+        <div class="grid2">
+          <div><label for="main_goal">Main goal *</label>
+            <select id="main_goal" name="main_goal" required>
+              <option value="">Choose one</option>
+              <option value="more_leads">More inquiries or leads</option>
+              <option value="more_sales">More bookings or sales</option>
+              <option value="awareness">More people knowing about us</option>
+              <option value="consistent_content">Consistent social media content</option>
+              <option value="save_time">Free up time on admin work</option>
+              <option value="other">Something else</option>
+            </select></div>
+          <div><label for="timeline">When do you want to start? *</label>
+            <select id="timeline" name="timeline" required>
+              <option value="">Choose one</option>
+              <option value="asap">As soon as possible (within 2 weeks)</option>
+              <option value="30_days">Within 30 days</option>
+              <option value="1_3_months">In 1 to 3 months</option>
+              <option value="exploring">Just exploring for now</option>
+            </select></div>
+        </div>
+
+        <label>What marketing do you do today?</label>
+        <div class="choice-group">
+          <label><input type="checkbox" name="current_marketing" value="social"> Social media</label>
+          <label><input type="checkbox" name="current_marketing" value="website"> Website</label>
+          <label><input type="checkbox" name="current_marketing" value="google_profile"> Google Business Profile</label>
+          <label><input type="checkbox" name="current_marketing" value="paid_ads"> Paid ads</label>
+          <label><input type="checkbox" name="current_marketing" value="email"> Email</label>
+          <label><input type="checkbox" name="current_marketing" value="none"> Nothing yet</label>
+        </div>
+
+        <div id="va-block" hidden>
+          <label for="va_tasks">What tasks would a virtual assistant help with?</label>
+          <textarea id="va_tasks" name="va_tasks" rows="3" placeholder="For example: inbox, scheduling, data entry, customer replies"></textarea>
+          <label for="va_hours">About how many hours a week?</label>
+          <select id="va_hours" name="va_hours">
+            <option value="">Choose one</option>
+            <option>Under 10 hours</option><option>10 to 20 hours</option><option>20 to 40 hours</option><option>Full time (40+)</option><option>Not sure</option>
+          </select>
+        </div>
+
+        <label for="details">Anything else we should know?</label>
+        <textarea id="details" name="details" rows="4" placeholder="What is working, what is not, and what success would look like for you"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Budget and how you found us</legend>
+        <div class="grid2">
+          <div><label for="budget">Monthly marketing budget *</label>
+            <select id="budget" name="budget" required>
+              <option value="">Choose one</option>
+              <option value="under_500">Under $500</option>
+              <option value="500_1000">$500 to $1,000</option>
+              <option value="1000_2500">$1,000 to $2,500</option>
+              <option value="2500_5000">$2,500 to $5,000</option>
+              <option value="5000_plus">More than $5,000</option>
+              <option value="discuss">I'd rather discuss it</option>
+            </select>
+            <p class="form-note">Our fees only. Paid ad spend is separate.</p></div>
+          <div><label for="heard_from">How did you hear about us?</label>
+            <select id="heard_from" name="heard_from">
+              <option value="">Choose one</option>
+              <option>Facebook</option><option>Instagram</option><option>Google search</option><option>Referral</option><option>Flyer or event</option><option>Other</option>
+            </select></div>
+        </div>
+        <label class="check"><input type="checkbox" name="consent" id="consent" required> <span>I agree that Morkity may contact me about this inquiry. See our <a href="privacy.html">privacy policy</a>. *</span></label>
+        <p class="field-error" id="consent-error" hidden>Please tick this box so we can reply.</p>
+      </fieldset>
+
+      <div class="form-actions">
+        <button class="btn" type="submit">Send my details</button>
+        <button class="btn light" type="button" id="fill-sample">Fill with a fictional test lead</button>
+      </div>
+      <p class="form-note">Our hours: US business hours, Central Time (Chicago).</p>
+    </form>
+
+    <section class="form-card sim-panel" id="sim-panel" aria-live="polite" hidden>
+      <h2>Simulation result</h2>
+      <div id="sim-summary"></div>
+      <h3>Lead record</h3>
+      <pre id="sim-record"></pre>
+      <h3>CRO next steps (drafted, not sent)</h3>
+      <ol id="sim-steps"></ol>
+    </section>
+
+    <section class="form-card sim-panel" id="sim-log">
+      <h2>Test leads in this browser <span class="badge st-draft" id="sim-count">0</span></h2>
+      <p class="form-note">Stored only on this device. Download them as JSON to load into the shared lead records.</p>
+      <ul id="sim-list"></ul>
+      <div class="form-actions">
+        <button class="btn light" type="button" id="sim-download">Download JSON</button>
+        <form data-confirm="Delete every test lead stored in this browser?" data-confirm-label="Delete" id="sim-clear-form" style="display:inline"><button class="btn light" type="submit">Clear test leads</button></form>
+      </div>
+    </section>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-about">
+      <a class="foot-logo" href="index.html" aria-label="Morkity home">
+        <svg viewBox="10 12 80 80" width="38" height="38" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 82V22l32 34M82 44v38" stroke="#fbf8f3"/><path d="M50 56 78 26M62 22h20v20" stroke="#14b8a6"/></svg>
+        <span>Morkit<b>y</b></span>
+      </a>
+      <p>Morkity provides digital marketing and virtual assistant services to help businesses grow and manage their day-to-day operations.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2>Explore</h2>
+      <ul class="foot-links">
+        <li><a href="marketing.html">Marketing</a></li>
+        <li><a href="virtual-assistant.html">Virtual Assistants</a></li>
+        <li><a href="sprint.html">30-Day Sprint</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Client Login</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Get in touch</h2>
+      <ul>
+        <li><a href="mailto:morkity.business@gmail.com">morkity.business@gmail.com</a></li>
+        <li><a href="https://www.facebook.com/1575778858950675" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/morkity.business/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <p>© 2026 Morkity. All rights reserved.</p>
+    <p><a href="privacy.html">Privacy</a> <a href="terms.html">Terms (draft)</a></p>
+  </div>
+</footer>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions"><button value="cancel" class="btn light">Cancel</button><button value="ok" class="btn" id="confirm-ok">Confirm</button></div>
+    </form>
+  </dialog>
+  <script src="static/app.js?v=152cf5f4b3"></script>
+  <script src="static/intake.js?v=1"></script>
+</body>
+</html>

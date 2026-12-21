@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client Onboarding · Morkity</title>
+  <meta name="description" content="Set up your Morkity client account and complete onboarding.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="static/site.css?v=cf851dcae8">
+  <link rel="stylesheet" href="static/ds.css?v=0c74861488">
+  <link rel="stylesheet" href="static/public.css?v=6803c41f94">
+</head>
+<body class="public">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="offline-banner" role="alert" hidden>You are offline. Changes will not be saved until the connection is back.</div>
+  
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Morkity home">Mork<span>ity</span></a>
+    <div class="head-actions">
+      <a class="head-login" href="login.html">Client Login</a>
+      <button class="btn light small menu-toggle" type="button" data-toggle="site-nav" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html" >Home</a>
+      <a href="marketing.html" >Marketing</a>
+      <a href="virtual-assistant.html" >Virtual Assistants</a>
+      <a href="sprint.html" >30-Day Sprint</a>
+      <a href="about.html" >About</a>
+      <a class="nav-login" href="login.html">Client Login</a>
+      <a class="nav-cta" href="contact.html">Request a Discovery Call</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="band" style="padding-top:44px">
+  <div class="wrap intake-wrap">
+    <div class="alert warn"><div><strong>Simulation mode.</strong> Invites, accounts and answers on this page are stored in this browser only. No email is sent and no real account is created.</div></div>
+
+    <!-- Shown when there is no invite in the link: the COO's invite tool -->
+    <div id="mode-coo" hidden>
+      <div class="eyebrow">Team tool · AI COO</div>
+      <h1>Send a client onboarding invite</h1>
+      <p class="lead">After the client accepts the proposal and the CFO verifies the deposit, create a private link. The client uses it once to set up their account and complete onboarding. Links expire after 7 days.</p>
+      <form class="form-card intake-form" id="invite-form" novalidate>
+        <div class="grid2">
+          <div><label for="deal_id">Deal ID *</label><input type="text" id="deal_id" name="deal_id" required placeholder="DEAL-0001"></div>
+          <div><label for="inv_offer">Service *</label>
+            <select id="inv_offer" name="offer" required>
+              <option value="OFFER-001">30-Day Content &amp; Lead Generation Sprint</option>
+              <option value="VA">Virtual assistant support</option>
+              <option value="RETAINER">Monthly marketing retainer</option>
+            </select></div>
+          <div><label for="inv_name">Client contact name *</label><input type="text" id="inv_name" name="name" required></div>
+          <div><label for="inv_email">Client email *</label><input type="email" id="inv_email" name="email" required></div>
+          <div><label for="inv_business">Business name *</label><input type="text" id="inv_business" name="business" required></div>
+        </div>
+        <label class="check"><input type="checkbox" id="deposit_ok" name="deposit_ok"> <span>The CFO has verified the deposit (or this service has no deposit requirement).</span></label>
+        <p class="field-error" id="invite-error" hidden></p>
+        <div class="form-actions">
+          <button class="btn" type="submit">Create invite link</button>
+          <button class="btn light" type="button" id="inv-sample">Use the fictional client</button>
+        </div>
+      </form>
+      <section class="form-card sim-panel" id="invite-result" hidden aria-live="polite"></section>
+      <section class="form-card sim-panel">
+        <h2>Invites and onboarding records in this browser</h2>
+        <ul id="invite-list"></ul>
+        <div class="form-actions"><button class="btn light" type="button" id="onb-download">Download JSON</button></div>
+      </section>
+    </div>
+
+    <!-- Shown when the invite is missing, expired or already used -->
+    <div id="mode-bad" hidden>
+      <div class="eyebrow">Client onboarding</div>
+      <h1>This link can't be used</h1>
+      <p class="lead" id="bad-reason"></p>
+      <p>Please reply to your Morkity onboarding email and we'll send you a fresh link.</p>
+    </div>
+
+    <!-- Shown to the client with a valid invite -->
+    <div id="mode-client" hidden>
+      <div class="eyebrow">Welcome to Morkity</div>
+      <h1>Set up your account</h1>
+      <p class="lead">Two short steps: create your login, then tell us what we need to start. You can come back to this link until <strong id="inv-expiry"></strong>.</p>
+      <ol class="steps-bar"><li id="sb-1" class="on">Create account</li><li id="sb-2">Onboarding questions</li><li id="sb-3">Done</li></ol>
+
+      <form class="form-card intake-form" id="account-form" novalidate>
+        <fieldset>
+          <legend>Create your login</legend>
+          <label for="acc_email">Email</label><input type="email" id="acc_email" readonly>
+          <label for="acc_name">Your name *</label><input type="text" id="acc_name" required autocomplete="name">
+          <div class="grid2">
+            <div><label for="acc_pw">Password * <span class="form-note">(at least 10 characters)</span></label><input type="password" id="acc_pw" required minlength="10" autocomplete="new-password"></div>
+            <div><label for="acc_pw2">Repeat password *</label><input type="password" id="acc_pw2" required autocomplete="new-password"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="acc_terms" required> <span>I agree to the <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>.</span></label>
+          <p class="field-error" id="account-error" hidden></p>
+        </fieldset>
+        <div class="form-actions"><button class="btn" type="submit">Create account and continue</button></div>
+      </form>
+
+      <form class="form-card intake-form" id="onboard-form" novalidate hidden>
+        <fieldset>
+          <legend>1. Business details</legend>
+          <div class="grid2">
+            <div><label for="o_legal">Legal business name *</label><input type="text" id="o_legal" name="legal_name" required></div>
+            <div><label for="o_website">Website</label><input type="text" id="o_website" name="website"></div>
+            <div><label for="o_phone">Business phone</label><input type="tel" id="o_phone" name="phone"></div>
+            <div><label for="o_area">Area you serve *</label><input type="text" id="o_area" name="service_area" required placeholder="City, region, or online"></div>
+          </div>
+          <label for="o_services">Your main products or services *</label>
+          <textarea id="o_services" name="services_offered" rows="3" required></textarea>
+          <label for="o_hours">Opening hours</label><input type="text" id="o_hours" name="hours" placeholder="Mon to Fri 8am to 6pm">
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Goals and customers</legend>
+          <label for="o_goal">What would make this project a success for you? *</label>
+          <textarea id="o_goal" name="success" rows="3" required></textarea>
+          <label for="o_customer">Who is your ideal customer? *</label>
+          <textarea id="o_customer" name="ideal_customer" rows="3" required></textarea>
+          <div class="grid2">
+            <div><label for="o_offer">Offer or service to promote first</label><input type="text" id="o_offer" name="priority_offer"></div>
+            <div><label for="o_comp">Two or three competitors</label><input type="text" id="o_comp" name="competitors"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Brand</legend>
+          <div class="grid2">
+            <div><label for="o_colors">Brand colors</label><input type="text" id="o_colors" name="brand_colors" placeholder="e.g. navy and gold, or #0f1b2d"></div>
+            <div><label for="o_voice">How should you sound? *</label>
+              <select id="o_voice" name="voice" required>
+                <option value="">Choose one</option><option>Friendly and casual</option><option>Professional and calm</option><option>Bold and energetic</option><option>Warm and caring</option><option>Not sure, please suggest</option>
+              </select></div>
+          </div>
+          <label for="o_avoid">Words, claims or topics to avoid</label><input type="text" id="o_avoid" name="avoid">
+          <label for="o_files">Logo, photos and brand files</label>
+          <input type="file" id="o_files" name="files" multiple>
+          <p class="form-note">In simulation only file names are recorded. Large files can also be shared by a Google Drive or Dropbox link below.</p>
+          <label for="o_drive">Link to a shared folder</label><input type="text" id="o_drive" name="asset_link">
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Accounts and access</legend>
+          <label>Which accounts do you have? <span class="form-note">(choose any)</span></label>
+          <div class="choice-group">
+            <label><input type="checkbox" name="platforms" value="facebook"> Facebook</label>
+            <label><input type="checkbox" name="platforms" value="instagram"> Instagram</label>
+            <label><input type="checkbox" name="platforms" value="google_business"> Google Business</label>
+            <label><input type="checkbox" name="platforms" value="linkedin"> LinkedIn</label>
+            <label><input type="checkbox" name="platforms" value="tiktok"> TikTok</label>
+            <label><input type="checkbox" name="platforms" value="website_cms"> Website editor</label>
+          </div>
+          <div class="alert info" style="margin-top:14px"><div><strong>Never send us passwords.</strong> We'll send step-by-step instructions to add Morkity as a team member on each account. You stay the owner and can remove us at any time.</div></div>
+          <label for="o_data">Where can we see your results? <span class="form-note">(for the end-of-month report)</span></label>
+          <input type="text" id="o_data" name="data_sources" placeholder="e.g. Facebook insights, Google Analytics, booking system">
+        </fieldset>
+
+        <fieldset>
+          <legend>5. Approvals and billing</legend>
+          <div class="grid2">
+            <div><label for="o_appr">Who approves our drafts? *</label><input type="text" id="o_appr" name="approver_name" required></div>
+            <div><label for="o_appr_email">Approver email *</label><input type="email" id="o_appr_email" name="approver_email" required></div>
+            <div><label for="o_bill">Billing contact name</label><input type="text" id="o_bill" name="billing_name"></div>
+            <div><label for="o_bill_email">Billing email</label><input type="email" id="o_bill_email" name="billing_email"></div>
+          </div>
+          <label for="o_kick">Best days and times for a 30-minute kickoff call</label>
+          <input type="text" id="o_kick" name="kickoff_times" placeholder="Include your time zone">
+          <p class="form-note">Revisions: 2 rounds per deliverable, requested within 3 business days.</p>
+        </fieldset>
+        <p class="field-error" id="onboard-error" hidden>Please fill in the fields marked *.</p>
+        <div class="form-actions">
+          <button class="btn" type="submit">Submit onboarding</button>
+          <button class="btn light" type="button" id="onb-sample">Fill with fictional answers</button>
+        </div>
+      </form>
+
+      <section class="form-card sim-panel" id="onboard-done" hidden aria-live="polite"></section>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-about">
+      <a class="foot-logo" href="index.html" aria-label="Morkity home">
+        <svg viewBox="10 12 80 80" width="38" height="38" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 82V22l32 34M82 44v38" stroke="#fbf8f3"/><path d="M50 56 78 26M62 22h20v20" stroke="#14b8a6"/></svg>
+        <span>Morkit<b>y</b></span>
+      </a>
+      <p>Morkity provides digital marketing and virtual assistant services to help businesses grow and manage their day-to-day operations.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2>Explore</h2>
+      <ul class="foot-links">
+        <li><a href="marketing.html">Marketing</a></li>
+        <li><a href="virtual-assistant.html">Virtual Assistants</a></li>
+        <li><a href="sprint.html">30-Day Sprint</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Client Login</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Get in touch</h2>
+      <ul>
+        <li><a href="mailto:morkity.business@gmail.com">morkity.business@gmail.com</a></li>
+        <li><a href="https://www.facebook.com/1575778858950675" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/morkity.business/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <p>© 2026 Morkity. All rights reserved.</p>
+    <p><a href="privacy.html">Privacy</a> <a href="terms.html">Terms (draft)</a></p>
+  </div>
+</footer>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions"><button value="cancel" class="btn light">Cancel</button><button value="ok" class="btn" id="confirm-ok">Confirm</button></div>
+    </form>
+  </dialog>
+  <script src="static/app.js?v=152cf5f4b3"></script>
+  <script src="static/onboarding.js?v=1"></script>
+</body>
+</html>
