@@ -46,10 +46,14 @@
       $('invite-result').innerHTML = '<h2>' + (existing ? 'An invite already exists for this deal' : 'Invite created') + '</h2>' +
         '<p>' + (existing ? 'No second invite was made. ' : '') + 'Link for ' + esc(inv.client_name) + ', valid until ' + fmt(inv.expires_at) + ':</p>' +
         '<p><a href="' + esc(link) + '">' + esc(link) + '</a></p>' +
+        '<p><button class="btn light" type="button" id="open-as-client">Open it as the client (test)</button></p>' +
         '<h3>Email draft (not sent)</h3><pre>Subject: Welcome to Morkity: set up your account\n\nHi ' + esc(inv.client_name.split(' ')[0]) +
         ',\n\nThank you for choosing Morkity. Please use this private link to create your account and answer a few onboarding questions. It takes about 10 minutes:\n\n' +
         esc(link) + '\n\nThe link works until ' + fmt(inv.expires_at) + '. Once we have your answers and brand files, we will book your kickoff call.\n\nThe Morkity team</pre>' +
         '<p class="form-note">Sending this email needs your permission for live customer messaging.</p>';
+      $('open-as-client').addEventListener('click', function () {
+        $('mode-coo').hidden = true; clientMode(load().invites.find(function (x) { return x.token === inv.token; })); scrollTo(0, 0);
+      });
       renderList();
     });
     $('inv-sample').addEventListener('click', function () {
